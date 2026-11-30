@@ -18,14 +18,17 @@ RUN apt-get update && \
 
 # Chromium aus trixie-security nachziehen. Gotenberg 8 bekommt kein Release mehr, das
 # Basis-Image bleibt also bei Chromium 156.0.8078.79 stehen. Der Neubau bricht ab, wenn
-# Debian weniger als die Fassung liefert, die CVE-2026-125350 behebt.
-ARG CHROMIUM_MIN=156.0.8078.108
+# Debian weniger als die Fassung liefert, die CVE-2026-125350 (ab .108) und CVE-2026-134401
+# (ab .114) behebt.
+ARG CHROMIUM_MIN=156.0.8078.114
 RUN apt-get install -y --only-upgrade chromium chromium-common && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium)" ge "$CHROMIUM_MIN" && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium-common)" ge "$CHROMIUM_MIN"
 
 # Deutsche LibreOffice-Sprachpakete. LibreOffice kommt in Gotenberg 8.3x aus trixie-backports,
 # die Sprachpakete müssen aus derselben Quelle stammen, sonst passen die Versionen nicht zusammen.
+# Achtung: Liefert trixie-backports ein neueres LibreOffice als das Basis-Image, zieht dieser
+# Schritt LibreOffice selbst mit hoch (30.11.2026: 26.8.2.2 auf 26.8.3.1). Vergleichstest fahren.
 RUN apt-get install -y -t trixie-backports \
     libreoffice-l10n-de \
     libreoffice-help-de && \
