@@ -19,7 +19,7 @@
    docker push ghcr.io/rolandschnurr/gotenberg-de:latest
    ```
 
-   Kommt nur ein neues Chromium aus Debian und keine neue Gotenberg-Version, bleibt Schritt 1 weg: `CHROMIUM_MIN` im `Dockerfile` auf die Fassung mit dem Fix setzen und mit dem Tag `<version>-r<n>` bauen (Beispiel `8.40.0-r2`).
+   Kommt nur ein neues Chromium aus Debian und keine neue Gotenberg-Version, bleibt Schritt 1 weg: `CHROMIUM_MIN` im `Dockerfile` auf die Fassung mit dem Fix setzen und mit dem Tag `<version>-r<n>` bauen (Beispiel `8.40.0-r2`). Der Neubau hebt dabei alle Debian-Pakete aus trixie und trixie-security mit an (`apt-get upgrade`).
 
 3. Vorher prüfen: HTML-Bericht und Excel-Bericht mit altem und neuem Image wandeln und vergleichen.
 4. Der Coolify-Dienst zeigt fest auf eine Version. Image-Tag in Coolify umstellen (in der Coolify-DB stehen `service_applications.image` sowie `services.docker_compose_raw` und `services.docker_compose`), dann den Dienst über Coolify neu starten. Er bleibt so in den Netzen `coolify` und `ggo088o4o4owo0wcogsc00w0`.
@@ -34,3 +34,4 @@
 | 08.11.2026 | 8.40.0 | Sicherheitsupdate Chromium 156.0.8078.79, LibreOffice 26.8.2. Letztes Release von Gotenberg 8. Geprüft: 2 HTML- und 8 Excel-Wandlungen alt gegen neu, Seitenzahl, Format und Text identisch |
 | 24.11.2026 | 8.40.0-r1 | Sicherheitsupdate Chromium 156.0.8078.108 aus trixie-security (CVE-2026-125350, CISA KEV). Gotenberg bleibt 8.40.0, LibreOffice 26.8.2 unverändert. Geprüft: 3 HTML- und 8 Excel-Wandlungen alt gegen neu, Seitenzahl, Format und Text identisch |
 | 30.11.2026 | 8.40.0-r2 | Sicherheitsupdate Chromium 156.0.8078.114 aus trixie-security (CVE-2026-134401, kritisch, Ausbruch aus der Sandbox). Gotenberg bleibt 8.40.0. LibreOffice kam beim Neubau über trixie-backports von 26.8.2.2 auf 26.8.3.1 mit. Geprüft: 3 HTML- und 8 Excel-Wandlungen alt gegen neu, Seitenzahl, Format und Text identisch |
+| 06.12.2026 | 8.40.0-r3 | Sicherheitsupdate Chromium 156.0.8078.129 aus trixie-security (CVE-2026-121229, kritisch, Speicherfehler in ANGLE). Ab jetzt hebt der Neubau alle Debian-Pakete an: openssl 3.5.10, krb5, gpgme, zlib1g, curl 8.23.0. Gotenberg bleibt 8.40.0, LibreOffice 26.8.3.1 unverändert. Geprüft: 3 HTML- und 8 Excel-Wandlungen alt gegen neu, Seitenzahl, Format und Text identisch |

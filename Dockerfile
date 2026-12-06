@@ -16,12 +16,13 @@ RUN apt-get update && \
     locale-gen de_DE.UTF-8 && \
     update-locale LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8
 
-# Chromium aus trixie-security nachziehen. Gotenberg 8 bekommt kein Release mehr, das
-# Basis-Image bleibt also bei Chromium 156.0.8078.79 stehen. Der Neubau bricht ab, wenn
-# Debian weniger als die Fassung liefert, die CVE-2026-125350 (ab .108) und CVE-2026-134401
-# (ab .114) behebt.
-ARG CHROMIUM_MIN=156.0.8078.114
-RUN apt-get install -y --only-upgrade chromium chromium-common && \
+# Alle Debian-Pakete auf den Stand von trixie und trixie-security anheben, darunter Chromium,
+# openssl, krb5, gpgme und zlib1g. Gotenberg 8 bekommt kein Release mehr, das Basis-Image bleibt
+# also bei Chromium 156.0.8078.79 stehen. Der Neubau bricht ab, wenn Debian weniger als die
+# Fassung liefert, die CVE-2026-125350 (ab .108), CVE-2026-134401 (ab .114) und
+# CVE-2026-121229 (ab .129) behebt.
+ARG CHROMIUM_MIN=156.0.8078.129
+RUN DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -o Dpkg::Options::=--force-confold && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium)" ge "$CHROMIUM_MIN" && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium-common)" ge "$CHROMIUM_MIN"
 
