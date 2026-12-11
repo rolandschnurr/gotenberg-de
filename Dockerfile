@@ -20,8 +20,8 @@ RUN apt-get update && \
 # openssl, krb5, gpgme und zlib1g. Gotenberg 8 bekommt kein Release mehr, das Basis-Image bleibt
 # also bei Chromium 156.0.8078.79 stehen. Der Neubau bricht ab, wenn Debian weniger als die
 # Fassung liefert, die CVE-2026-125350 (ab .108), CVE-2026-134401 (ab .114) und
-# CVE-2026-121229 (ab .129) behebt.
-ARG CHROMIUM_MIN=156.0.8078.129
+# CVE-2026-121229 (ab .129) sowie CVE-2026-141830, -147890, -147911 und -147989 (ab .149) behebt.
+ARG CHROMIUM_MIN=156.0.8078.149
 RUN DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -o Dpkg::Options::=--force-confold && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium)" ge "$CHROMIUM_MIN" && \
     dpkg --compare-versions "$(dpkg-query -W -f='${Version}' chromium-common)" ge "$CHROMIUM_MIN"
